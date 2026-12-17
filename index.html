@@ -3,38 +3,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kervonaris — AI agents, intelligent automation and digital technologies.">
 <title>Kervonaris</title>
 <style>
 * { box-sizing: border-box; }
+
+:root {
+    --text: #edf1f7;
+    --muted: #929eaf;
+    --accent: #82b8d9;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #10141c;
-    color: #f0f2f5;
-    font-family: Arial, sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse at 50% 30%, #1b2532, #10141c 75%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid {
+    position: absolute;
+    inset: -60px;
+    background-image:
+        linear-gradient(#82b8d909 1px, transparent 1px),
+        linear-gradient(90deg, #82b8d909 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 30s linear infinite;
+}
+
+.symbol {
+    position: absolute;
+    font-family: monospace;
+    font-size: 32px;
+    color: #82b8d91c;
+    animation: float 12s ease-in-out infinite;
+}
+
+.s1 { top: 16%; left: 12%; }
+.s2 { top: 24%; right: 12%; animation-delay: -3s; }
+.s3 { bottom: 20%; left: 8%; animation-delay: -6s; }
+.s4 { bottom: 14%; right: 10%; animation-delay: -9s; }
+
 main {
-    padding: 32px;
-    text-align: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 24px 40px;
 }
+
+.content {
+    width: 100%;
+    max-width: 960px;
+    text-align: center;
+    animation: appear 1.4s ease-out;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
 h1 {
-    font-size: clamp(24px, 5vw, 48px);
+    margin: 0;
+    font-size: clamp(26px, 6vw, 56px);
     font-weight: 400;
     letter-spacing: 0.18em;
 }
-p {
-    color: #929cab;
+
+.tagline {
+    margin-top: 24px;
+    color: #a4b5c9;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+}
+
+.divider {
+    width: 48px;
+    height: 1px;
+    margin: 32px auto;
+    background: #536274;
+}
+
+.description {
+    max-width: 590px;
+    margin: auto;
+    color: var(--muted);
     font-size: 15px;
-    letter-spacing: 0.08em;
+    line-height: 1.9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.card {
+    padding: 28px 20px;
+    background: #ffffff03;
+    border: 1px solid #82b8d91c;
+    border-radius: 12px;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #82b8d966;
+    box-shadow: 0 0 30px #82b8d90c;
+}
+
+.icon {
+    height: 36px;
+    margin-bottom: 16px;
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 27px;
+}
+
+.card h2 {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .04em;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.workflow {
+    margin-top: 48px;
+}
+
+.workflow-title {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+.pipeline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.step {
+    padding: 10px 18px;
+    border: 1px solid #82b8d933;
+    border-radius: 6px;
+    color: #b6c7d9;
+    font-family: monospace;
+    font-size: 12px;
+    animation: pulse 8s infinite;
+}
+
+.step:nth-of-type(3) { animation-delay: 2s; }
+.step:nth-of-type(5) { animation-delay: 4s; }
+.step:nth-of-type(7) { animation-delay: 6s; }
+
+.arrow {
+    color: #526779;
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+    text-align: center;
+    color: #788493;
+    font-size: 11px;
+    letter-spacing: .12em;
+}
+
+@keyframes gridMove {
+    to { transform: translate(60px, 60px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 25%, 100% {
+        border-color: #82b8d933;
+        box-shadow: none;
+    }
+    12% {
+        border-color: #82b8d9aa;
+        box-shadow: 0 0 18px #82b8d922;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 680px) {
+    main { padding-top: 60px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+    .tagline { line-height: 1.8; }
+    .symbol { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 </style>
 </head>
 <body>
+
+<div class="background" aria-hidden="true">
+    <div class="grid"></div>
+    <span class="symbol s1">&lt;/&gt;</span>
+    <span class="symbol s2">{ }</span>
+    <span class="symbol s3">&gt;_</span>
+    <span class="symbol s4">AI</span>
+</div>
+
 <main>
+<div class="content">
+
+    <div class="eyebrow">Exploring intelligent technologies</div>
+
     <h1>KERVONARIS</h1>
-    <p>Welcome to Kervonaris</p>
+
+    <p class="tagline">Technology. Intelligence. Collaboration.</p>
+
+    <div class="divider"></div>
+
+    <div class="description">
+        <p>Exploring the intersection of artificial intelligence,
+        digital technologies, and modern approaches to work.</p>
+
+        <p>From intelligent agents to automated workflows,
+        discovering new ways to solve complex tasks
+        with simplicity and efficiency.</p>
+    </div>
+
+    <section class="cards" aria-label="Areas of exploration">
+
+        <article class="card">
+            <div class="icon">[ AI ]</div>
+            <h2>AI Agents</h2>
+            <p>Exploring intelligent assistants capable of
+            reasoning, planning, and supporting multi-step tasks.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">{ }</div>
+            <h2>Workflow Automation</h2>
+            <p>Connecting tools, reducing repetitive work,
+            and simplifying everyday digital processes.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">&lt;/&gt;</div>
+            <h2>Intelligent Solutions</h2>
+            <p>Exploring practical applications of AI
+            for research, development, and problem-solving.</p>
+        </article>
+
+    </section>
+
+    <section class="workflow">
+        <div class="workflow-title">From intention to execution</div>
+
+        <div class="pipeline">
+            <span class="step">Task</span>
+            <span class="arrow">→</span>
+            <span class="step">AI Agent</span>
+            <span class="arrow">→</span>
+            <span class="step">Execution</span>
+            <span class="arrow">→</span>
+            <span class="step">Result</span>
+        </div>
+    </section>
+
+</div>
 </main>
+
+<footer>
+    &copy; 2026 Kervonaris
+</footer>
+
 </body>
 </html>
